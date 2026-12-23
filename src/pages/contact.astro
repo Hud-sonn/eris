@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import DevNote from '../components/DevNote.astro';
+import { site } from '../config';
+---
+
+<Layout title="Contact">
+	<PageHeader
+		eyebrow="Reach the Secretariat"
+		title="Contact"
+		description="The SUG Secretariat coordinates records, correspondence and the routing of student submissions."
+	/>
+
+	<div class="mx-auto max-w-6xl px-4 py-12">
+		<DevNote>Contact details are placeholders until the Secretariat publishes the official ones.</DevNote>
+
+		<div class="mt-8 grid gap-4 md:grid-cols-3">
+			<div class="rounded-2xl border border-slate-200 p-6">
+				<h2 class="font-bold text-slate-900">Office</h2>
+				<p class="mt-2 text-sm leading-relaxed text-slate-600">
+					SUG Secretariat<br />Student Union Building<br />Southern Delta University campus
+				</p>
+			</div>
+			<div class="rounded-2xl border border-slate-200 p-6">
+				<h2 class="font-bold text-slate-900">Email</h2>
+				<p class="mt-2 text-sm leading-relaxed text-slate-600">
+					<a class="font-medium text-teal-700 hover:text-teal-900" href={`mailto:${site.email}`}
+						>{site.email}</a
+					><br />For correspondence references, include your subject and any reference number.
+				</p>
+			</div>
+			<div class="rounded-2xl border border-slate-200 p-6">
+				<h2 class="font-bold text-slate-900">Open Secretariat Day</h2>
+				<p class="mt-2 text-sm leading-relaxed text-slate-600">
+					One day every month when students can visit in person to submit complaints, petitions and
+					recommendations.
+				</p>
+				<p class="mt-2 text-sm font-medium text-teal-700">{site.openSecretariatDay}</p>
+			</div>
+		</div>
+
+		<div class="mt-10 rounded-2xl border border-slate-200 p-6">
+			<h2 class="font-bold text-slate-900">Who to contact</h2>
+			<div class="mt-4 overflow-x-auto">
+				<table class="min-w-full text-left text-sm">
+					<thead class="text-xs uppercase tracking-wider text-slate-500">
+						<tr>
+							<th scope="col" class="py-2 pr-6 font-semibold">Matter</th>
+							<th scope="col" class="py-2 font-semibold">Channel</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-slate-200">
+						<tr>
+							<td class="py-3 pr-6 text-slate-700">Complaints, petitions, welfare concerns</td>
+							<td class="py-3"><a class="font-medium text-teal-700" href="/student-voice">Student Voice</a></td>
+						</tr>
+						<tr>
+							<td class="py-3 pr-6 text-slate-700">Association registration and tenure records</td>
+							<td class="py-3 text-slate-600">Secretariat (email)</td>
+						</tr>
+						<tr>
+							<td class="py-3 pr-6 text-slate-700">Documents, minutes and archives</td>
+							<td class="py-3"><a class="font-medium text-teal-700" href="/documents">Document archive</a></td>
+						</tr>
+						<tr>
+							<td class="py-3 pr-6 text-slate-700">Official correspondence</td>
+							<td class="py-3 text-slate-600">Secretariat (email, with reference number)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</Layout>

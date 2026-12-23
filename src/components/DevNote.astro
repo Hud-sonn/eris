@@ -1,0 +1,12 @@
+---
+interface Props {
+	title?: string;
+}
+
+const { title = 'Development notice' } = Astro.props;
+---
+
+<div class="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+	<strong>{title}:</strong>{' '}
+	<slot />
+</div>

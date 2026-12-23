@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import DevNote from '../components/DevNote.astro';
+import { executives } from '../data/executives';
+
+const initials = (office: string) =>
+	office
+		.split(' ')
+		.map((word) => word[0])
+		.join('')
+		.slice(0, 3)
+		.toUpperCase();
+---
+
+<Layout title="Executives">
+	<PageHeader
+		eyebrow="Union leadership"
+		title="Executives"
+		description="The elected officers of the Students' Union Government and the responsibilities attached to each office."
+	/>
+
+	<div class="mx-auto max-w-6xl px-4 py-12">
+		<DevNote>
+			Office holders are placeholders until the official list is supplied by the Secretariat.
+		</DevNote>
+
+		<ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+			{
+				executives.map((executive) => (
+					<li class="rounded-2xl border border-slate-200 p-5">
+						<span class="grid h-12 w-12 place-items-center rounded-full bg-teal-50 text-sm font-black text-teal-700 ring-1 ring-teal-200">
+							{initials(executive.office)}
+						</span>
+						<h2 class="mt-4 font-bold text-slate-900">{executive.office}</h2>
+						<p class="text-sm font-medium text-teal-700">{executive.name}</p>
+						<p class="mt-2 text-sm leading-relaxed text-slate-600">{executive.responsibility}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</Layout>

@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import DevNote from '../components/DevNote.astro';
+import { documents, type DocumentType } from '../data/documents';
+
+const fmt = (date: string) =>
+	new Date(`${date}T00:00:00`).toLocaleDateString('en-GB', {
+		day: 'numeric',
+		month: 'short',
+		year: 'numeric',
+	});
+
+const groups: DocumentType[] = ['Constitution', 'Resolution', 'Correspondence', 'Handover', 'Registration'];
+
+const byType = (type: DocumentType) => documents.filter((document) => document.type === type);
+---
+
+<Layout title="Documents">
+	<PageHeader
+		eyebrow="Institutional memory"
+		title="Document archive"
+		description="The Union's governing documents, resolutions, official correspondence and handover records, preserved for future administrations."
+	/>
+
+	<div class="mx-auto max-w-6xl px-4 py-12">
+		<DevNote>Sample archive entries. Documents will be uploaded as digitisation proceeds.</DevNote>
+
+		<div class="mt-10 space-y-10">
+			{
+				groups.map((group) => {
+					const items = byType(group);
+					if (items.length === 0) return null;
+					return (
+						<section>
+							<h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-teal-700">{group}</h2>
+							<ul class="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200">
+								{items.map((document) => (
+									<li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+										<div>
+											<p class="font-medium text-slate-900">{document.title}</p>
+											<p class="mt-0.5 font-mono text-xs text-slate-400">
+												{document.reference} · {fmt(document.date)}
+											</p>
+										</div>
+										{document.href === '#' ? (
+											<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-500">
+												Digitisation pending
+											</span>
+										) : (
+											<a href={document.href} class="text-sm font-semibold text-teal-700">
+												Open
+											</a>
+										)}
+									</li>
+								))}
+							</ul>
+						</section>
+					);
+				})
+			}
+		</div>
+	</div>
+</Layout>
